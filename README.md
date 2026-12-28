@@ -1,50 +1,47 @@
-# Controlled LED System with Arduino and Buttons
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Arduino Buttons and LEDs. Three push buttons, three LEDs: each light is on for as long as its button is held."></p>
 
-This Arduino project demonstrates how to control **three individual LEDs** using **three push buttons**. It’s a beginner-friendly project to learn how input (buttons) can be used to control output (LEDs) through digital pins.
+An Arduino project with three push buttons and three LEDs. Each light is on for as long as its button is held, which makes it a clear first example of digital input and output.
 
-Overview:
+<p align="center">
+  <a href="#demo"><img src="assets/nav/demo.svg" width="32%" alt="Demo: Press, light, release"></a>
+  <a href="#wiring"><img src="assets/nav/wiring.svg" width="32%" alt="Wiring: Pins and parts"></a>
+  <a href="#code"><img src="assets/nav/code.svg" width="32%" alt="Code: Three lines do the work"></a>
+</p>
 
-- Each of the 3 push buttons is connected to the Arduino.
-- Each button controls **one LED**.
-- When a button is pressed, the corresponding LED lights up.
-- When the button is released, the LED turns off.
+<p align="center"><img src="https://img.shields.io/badge/Arduino-00878F?logo=arduino&amp;logoColor=white&amp;style=for-the-badge" alt="Arduino"></p>
 
-This is a practical example of digital input/output control using Arduino.
+## Demo
 
-Components:
+<p align="center"><img src="assets/demo.gif" width="100%" alt="Buttons are pressed in different combinations and the matching LEDs light up"></p>
 
-- Arduino UNO
-- Breadboard
-- 3 Push Buttons
-- 3 LEDs (Red)
-- 3 Resistors for LEDs (220Ω–330Ω recommended)
-- 3 Resistors for buttons (10kΩ pull-down)
-- Jumper wires
+<sub>A simulation of the sketch's logic, drawn over the circuit diagram.</sub>
 
+## Wiring
 
-```Code:
-//Buttons
-const int buttonPin1 = 2;  
-const int buttonPin2 = 3;
-const int buttonPin3 = 4; 
+| Button pin | LED pin |
+|---|---|
+| D2 | D5 |
+| D3 | D6 |
+| D4 | D7 |
 
-//LEDs
-const int ledPin1 = 5;
-const int ledPin2 = 6;
-const int ledPin3 = 7;
+**Parts:** Arduino Uno, breadboard, 3 push buttons, 3 red LEDs, 3 resistors for the LEDs (220 to 330 Ω), 3 pull-down resistors for the buttons (10 kΩ) and jumper wires.
 
-void setup() {
-  pinMode(buttonPin1, INPUT);
-  pinMode(buttonPin2, INPUT);
-  pinMode(buttonPin3, INPUT);
+![Circuit with an Arduino Uno, three buttons and three LEDs on a breadboard](assets/circuit-diagram.png)
 
-  pinMode(ledPin1, OUTPUT);
-  pinMode(ledPin2, OUTPUT);
-  pinMode(ledPin3, OUTPUT);
-}
+## Code
 
-void loop() {
-  digitalWrite(ledPin1, digitalRead(buttonPin1));
-  digitalWrite(ledPin2, digitalRead(buttonPin2));
-  digitalWrite(ledPin3, digitalRead(buttonPin3));
-}
+Each pass through `loop()` copies the state of every button to its LED:
+
+```cpp
+digitalWrite(ledPin1, digitalRead(buttonPin1));
+digitalWrite(ledPin2, digitalRead(buttonPin2));
+digitalWrite(ledPin3, digitalRead(buttonPin3));
+```
+
+The pull-down resistors keep each input at LOW until its button is pressed.
+
+## Getting started
+
+1. Build the circuit shown above.
+2. Open `button_led_control/button_led_control.ino` in the Arduino IDE.
+3. Upload it to an Arduino Uno and press the buttons.
